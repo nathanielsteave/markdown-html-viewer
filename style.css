@@ -1,0 +1,249 @@
+/* 1. Variabel CSS */
+:root {
+    /* Mode Terang */
+    --bg-color: #f0f2f5;
+    --bg-gradient: radial-gradient(at 0% 0%, #dbe8ff 0px, transparent 50%),
+                   radial-gradient(at 95% 10% , #d8fff3 0px, transparent 50%);
+    --text-color: #2c3e50;
+    --text-light: #555;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #007aff;
+    --code-bg: rgba(0, 0, 0, 0.05);
+    --blur: 15px;
+    --sun-color: #f39c12;
+    --moon-color: #f2f2f7;
+}
+body.dark-mode {
+    /* Mode Gelap */
+    --bg-color: #1c1c1e;
+    --bg-gradient: radial-gradient(at 0% 0%, #3a3a5e 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #30544a 0px, transparent 50%);
+    --text-color: #f2f2f7;
+    --text-light: #9e9e9e;
+    --card-bg: rgba(44, 44, 46, 0.7);
+    --input-bg: rgba(60, 60, 67, 0.8);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --primary-color: #0a84ff;
+    --code-bg: rgba(0, 0, 0, 0.2);
+    --sun-color: #f39c12;
+    --moon-color: #f2f2f7;
+}
+
+/* 2. Style Dasar & Background Animasi */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    animation: moveBlobs 25s linear infinite alternate;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+@keyframes moveBlobs {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 3. Tombol Toggle Tema (Animasi) */
+.theme-toggle-btn {
+    position: fixed; top: 20px; right: 20px;
+    width: 45px; height: 45px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 12px;
+    color: var(--text-color);
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+.sun-moon-wrapper {
+    width: 100%; height: 100%; position: relative;
+    display: flex; align-items: center; justify-content: center;
+}
+.sun, .moon {
+    position: absolute; width: 22px; height: 22px;
+    border-radius: 50%;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.sun { background-color: var(--sun-color); transform: translateY(0); }
+.moon {
+    background-color: var(--moon-color);
+    transform: translateY(150%);
+    box-shadow: -3px 2px 0 2px var(--card-bg) inset;
+    body.dark-mode & { box-shadow: -3px 2px 0 2px var(--card-bg) inset; }
+}
+body.dark-mode .sun { transform: translateY(-150%); }
+body.dark-mode .moon { transform: translateY(0); }
+
+/* 4. Kontainer Utama */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    height: 90vh;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    border-radius: 20px;
+    padding: 25px;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    flex-shrink: 0; /* Mencegah header menyusut */
+}
+header h1 { 
+    font-size: 2rem; 
+    font-weight: 700; 
+    margin-bottom: 5px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+header h1 i {
+    color: var(--primary-color);
+}
+header p { font-size: 1.1rem; color: var(--text-light); }
+
+/* 5. Grid Viewer */
+.viewer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1; /* Mengisi sisa ruang */
+    min-height: 0; /* PENTING untuk flexbox/grid */
+}
+.editor-pane, .preview-pane {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#markdown-input, .html-output {
+    width: 100%;
+    height: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    transition: all 0.5s ease;
+}
+
+#markdown-input {
+    resize: none;
+    font-family: 'Roboto Mono', monospace; /* Font mono untuk coding */
+    color: var(--text-color);
+    outline: none;
+}
+#markdown-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-color);
+}
+
+.html-output {
+    overflow-y: auto; /* Scroll jika konten panjang */
+    word-wrap: break-word;
+}
+
+/* 6. Style untuk HTML yang di-Render */
+.html-output > *:first-child { margin-top: 0; }
+.html-output h1, .html-output h2, .html-output h3 {
+    margin-top: 1.2em;
+    margin-bottom: 0.5em;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+.html-output h1 { font-size: 2em; }
+.html-output h2 { font-size: 1.5em; }
+.html-output h3 { font-size: 1.2em; }
+.html-output p { margin-bottom: 1em; }
+.html-output ul, .html-output ol {
+    margin-left: 25px;
+    margin-bottom: 1em;
+}
+.html-output a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+.html-output a:hover { text-decoration: underline; }
+.html-output code {
+    background: var(--code-bg);
+    font-family: 'Roboto Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-color);
+}
+.html-output pre {
+    background: var(--code-bg);
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 1em;
+}
+.html-output pre code {
+    background: none;
+    padding: 0;
+}
+.html-output blockquote {
+    margin: 0 0 1em 0;
+    padding-left: 15px;
+    border-left: 4px solid var(--primary-color);
+    color: var(--text-light);
+    font-style: italic;
+}
+.html-output img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+.html-output table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1em;
+}
+.html-output th, .html-output td {
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+}
+.html-output th {
+    background-color: var(--code-bg);
+}
+
+
+/* 7. Responsif */
+@media (max-width: 800px) {
+    body { padding: 0; }
+    .container {
+        height: 100vh;
+        border-radius: 0;
+        padding: 15px;
+    }
+    .viewer-grid {
+        grid-template-columns: 1fr; /* Tumpuk vertikal */
+        gap: 15px;
+    }
+    #markdown-input, .html-output {
+        height: 40vh; /* Bagi layar secara vertikal */
+    }
+}
